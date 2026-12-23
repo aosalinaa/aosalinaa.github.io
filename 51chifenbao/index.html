@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51吃粉爆料_爆料资讯聚合平台_实时吃粉热点追踪</title>
+<meta name="description" content="51吃粉爆料专注实时爆料资讯聚合，汇聚吃粉热点追踪、行业动态解析与社区精选内容，为读者提供可信赖的爆料线索与深度观察。">
+<meta name="keywords" content="51吃粉爆料,爆料资讯,吃粉热点,实时爆料,资讯聚合">
+<meta property="og:title" content="51吃粉爆料_爆料资讯聚合平台_实时吃粉热点追踪">
+<meta property="og:description" content="51吃粉爆料专注实时爆料资讯聚合，汇聚吃粉热点追踪、行业动态解析与社区精选内容。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "51吃粉爆料",
+  "url": "https://www.51chifenbaoliao.example/",
+  "description": "51吃粉爆料是实时爆料资讯聚合与吃粉热点追踪平台，提供线索核验、深度解析与社区精选内容。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "51吃粉爆料",
+    "url": "https://www.51chifenbaoliao.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.51chifenbaoliao.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0e7c6b;
+  --brand-dark:#0a5c50;
+  --brand-light:#e3f5f1;
+  --accent:#e87a3d;
+  --accent-soft:#fdf0e7;
+  --ink:#1e2a2f;
+  --ink-soft:#4b5a61;
+  --line:#d8e3e2;
+  --bg:#f7fbfa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(14,124,107,.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+::selection{background:var(--brand-light);color:var(--brand-dark);}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.75rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:.72rem;height:.72rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  box-shadow:0 0 0 4px var(--brand-light);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-light);border:1px solid var(--line);color:var(--brand-dark);
+  border-radius:10px;padding:.4rem .7rem;font-size:1rem;cursor:pointer;
+}
+.main-nav{width:100%;}
+.main-nav ul{
+  list-style:none;margin:0;padding:0;
+  display:flex;gap:.25rem;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-soft);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.search-box{
+  display:flex;gap:.4rem;margin-left:auto;align-items:center;
+}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;
+  padding:.42rem .9rem;font-size:.92rem;min-width:9rem;width:11rem;
+  background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);}
+.search-box button{
+  border:0;border-radius:999px;padding:.45rem .95rem;
+  background:var(--brand);color:#fff;font-weight:600;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.search-box button:hover{background:var(--brand-dark);}
+.search-box button:active{transform:scale(.96);}
+
+/* 通用容器 */
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.1rem;}
+.section{padding:3.2rem 0;}
+.section-title{
+  font-size:1.6rem;margin:0 0 .4rem;color:var(--brand-dark);
+  letter-spacing:.01em;
+}
+.section-sub{
+  margin:0 0 1.8rem;color:var(--ink-soft);font-size:.98rem;
+}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(140deg,#0e7c6b 0%,#0a5c50 55%,#123a41 100%);
+  color:#eafaf6;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;
+  width:34rem;height:34rem;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,122,61,.35),transparent 65%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;
+  padding:3.6rem 0;
+}
+.hero h1{
+  font-size:2.35rem;line-height:1.3;margin:.4rem 0 1rem;
+  color:#fff;
+}
+.hero h1 span{color:#ffc79c;}
+.hero p{color:#cdece5;font-size:1.02rem;margin:0 0 1.5rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;border-radius:999px;padding:.62rem 1.35rem;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .15s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(232,122,61,.32);}
+.btn-primary:hover{background:#d96a2c;transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eafaf6;border-color:rgba(255,255,255,.35);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;
+}
+.stat{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:var(--radius);padding:1rem;
+}
+.stat strong{display:block;font-size:1.5rem;color:#fff;}
+.stat span{font-size:.84rem;color:#bfe3dc;}
+.hero-art{
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.2);
+}
+.hero-art img{width:100%;height:100%;object-fit:cover;}
+
+/* 数据条 */
+.ticker{
+  background:var(--brand-light);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.ticker-inner{
+  display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;
+  padding:.75rem 0;font-size:.9rem;color:var(--brand-dark);
+}
+.ticker-tag{
+  background:var(--brand);color:#fff;border-radius:999px;
+  padding:.12rem .7rem;font-weight:700;font-size:.8rem;
+}
+
+/* 筛选 */
+.filters{
+  display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem;
+}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.4rem .95rem;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.3rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(14,124,107,.16);border-color:#bcdcd6;}
+.card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--brand-light);}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.card:hover .card-media img{transform:scale(1.05);}
+.badge{
+  position:absolute;left:.7rem;top:.7rem;
+  background:rgba(14,124,107,.92);color:#fff;
+  font-size:.74rem;font-weight:700;border-radius:999px;padding:.16rem .6rem;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1;}
+.card-body h3{margin:0 0 .5rem;font-size:1.06rem;line-height:1.5;color:var(--ink);}
+.card-body p{margin:0 0 .9rem;font-size:.9rem;color:var(--ink-soft);flex:1;}
+.card-meta{
+  display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  font-size:.8rem;color:#7d8f95;border-top:1px dashed var(--line);padding-top:.7rem;
+}
+.card-actions{display:flex;gap:.5rem;margin-left:auto;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.2rem .62rem;font-size:.78rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.28rem;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#c85f23;}
+.icon-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);}
+.tag{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  border-radius:6px;padding:.1rem .5rem;font-size:.76rem;font-weight:600;
+}
+
+/* 特色列表 */
+.feature-list{display:grid;gap:1.2rem;grid-template-columns:repeat(2,1fr);}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;display:flex;gap:1rem;box-shadow:var(--shadow);
+  transition:border-color .2s,transform .2s;
+}
+.feature:hover{border-color:#bcdcd6;transform:translateY(-3px);}
+.feature-ico{
+  flex:0 0 auto;width:2.9rem;height:2.9rem;border-radius:12px;
+  display:grid;place-items:center;font-size:1.25rem;
+  background:var(--brand-light);color:var(--brand-dark);
+}
+.feature h3{margin:0 0 .35rem;font-size:1.05rem;}
+.feature p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+
+/* 解析区 */
+.analysis{
+  background:linear-gradient(180deg,#ffffff,#eef8f6);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.analysis-grid p{margin:0 0 1rem;color:var(--ink-soft);}
+.quote{
+  border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:1.1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0;
+  font-size:.94rem;color:#8a4a1c;
+}
+.checklist{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.65rem;}
+.checklist li{
+  display:flex;gap:.6rem;font-size:.93rem;color:var(--ink-soft);
+}
+.checklist li::before{
+  content:"✓";color:var(--brand);font-weight:800;flex:0 0 auto;
+}
+
+/* 时间线 */
+.timeline{position:relative;margin:1rem 0 0;padding-left:1.6rem;list-style:none;}
+.timeline::before{
+  content:"";position:absolute;left:.38rem;top:.3rem;bottom:.3rem;width:2px;
+  background:linear-gradient(var(--brand),var(--accent));
+}
+.timeline li{position:relative;margin-bottom:1.15rem;}
+.timeline li::before{
+  content:"";position:absolute;left:-1.32rem;top:.48rem;width:.62rem;height:.62rem;
+  border-radius:50%;background:#fff;border:2px solid var(--brand);
+}
+.timeline strong{display:block;color:var(--brand-dark);font-size:.95rem;}
+.timeline span{font-size:.88rem;color:var(--ink-soft);}
+
+/* FAQ */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:.8rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.15rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{color:var(--brand-dark);}
+.faq-q .chev{transition:transform .25s;color:var(--brand);}
+.faq-item.open .chev{transform:rotate(180deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.15rem;
+}
+.faq-item.open .faq-a{max-height:20rem;padding-bottom:1rem;}
+.faq-a p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+/* 投稿 */
+.submit-band{
+  background:linear-gradient(135deg,#0a5c50,#0e7c6b 60%,#154b52);
+  color:#eafaf6;border-radius:20px;padding:2.4rem;margin:2.4rem 0;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.submit-band h2{margin:0 0 .7rem;color:#fff;font-size:1.5rem;}
+.submit-band p{margin:0 0 1.2rem;color:#cdece5;font-size:.95rem;}
+.submit-form{display:grid;gap:.7rem;}
+.submit-form input,.submit-form textarea{
+  width:100%;border:1px solid rgba(255,255,255,.3);border-radius:10px;
+  background:rgba(255,255,255,.1);color:#fff;padding:.6rem .8rem;
+  font-family:inherit;font-size:.92rem;
+}
+.submit-form input::placeholder,.submit-form textarea::placeholder{color:#bfe3dc;}
+.submit-form input:focus,.submit-form textarea:focus{outline:2px solid #ffc79c;border-color:transparent;}
+
+/* 页脚 */
+.site-footer{background:#12303a;color:#b9d4d0;padding:2.6rem 0 1.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+.footer-grid h4{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem;}
+.footer-grid a{color:#b9d4d0;}
+.footer-grid a:hover{color:#ffc79c;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#8fb3ae;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  width:2.8rem;height:2.8rem;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(14,124,107,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);
+  background:#12303a;color:#fff;padding:.62rem 1.1rem;border-radius:999px;
+  font-size:.88rem;z-index:70;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 空状态 */
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--ink-soft);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  padding:2rem;font-size:.95rem;
+}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .analysis-grid{grid-template-columns:1fr;}
+  .submit-band{grid-template-columns:1fr;padding:1.8rem;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{display:none;}
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;padding-top:.5rem;}
+  .search-box{margin-left:0;width:100%;order:5;}
+  .search-box input{width:100%;min-width:0;flex:1;}
+  .hero h1{font-size:1.72rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .feature-list{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr;gap:.7rem;}
+  .section{padding:2.2rem 0;}
+  .section-title{font-size:1.32rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .ticker-inner{gap:.9rem;font-size:.84rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">51吃粉爆料</div>
+    <button class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false">☰ 导航</button>
+    <form class="search-box" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="搜索爆料线索、话题…" aria-label="搜索爆料线索">
+      <button type="submit">搜索</button>
+    </form>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hot">今日热点</a></li>
+        <li><a href="#feature">爆料机制</a></li>
+        <li><a href="#analysis">深度解析</a></li>
+        <li><a href="#timeline">动态时间线</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#submit">线索投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Realtime Feed · 实时爆料</span>
+      <h1>51吃粉爆料：把每一条<span>爆料线索</span>变成可核验的资讯</h1>
+      <p>51吃粉爆料是一款面向大众的爆料资讯聚合平台，覆盖吃粉热点追踪、行业话题解析与社区精选内容。我们坚持“先核验、再呈现”，用清晰的时间线、可追溯的来源与冷静的文字，帮助读者在纷杂的信息中抓住重点。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#hot">浏览今日热点</a>
+        <a class="btn btn-ghost" href="#submit">提交一条线索</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>12,860+</strong><span>累计收录爆料线索</span></div>
+        <div class="stat"><strong>93%</strong><span>线索二次核验通过率</span></div>
+        <div class="stat"><strong>24h</strong><span>热点追踪响应窗口</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=70"
+           alt="51吃粉爆料编辑部在屏幕前整理爆料线索与吃粉热点资讯" width="900" height="700" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="wrap ticker-inner">
+    <span class="ticker-tag">最新</span>
+    <span>今日新增爆料线索 216 条 · 已核验 178 条</span>
+    <span>吃粉热点追踪：话题榜更新于 09:30</span>
+    <span>社区精选：本周收录 42 篇长评</span>
+  </div>
+</div>
+
+<main>
+
+<section class="section" id="hot">
+  <div class="wrap">
+    <span class="eyebrow">Hot Feed</span>
+    <h2 class="section-title">今日爆料热点精选</h2>
+    <p class="section-sub">由 51吃粉爆料编辑团队从当日线索池中筛出的重点内容，点击标签可快速筛选，便于按兴趣追踪吃粉热点。</p>
+
+    <div class="filters" id="filters" role="tablist" aria-label="话题筛选">
+      <button class="filter-btn active" data-cat="all" type="button">全部</button>
+      <button class="filter-btn" data-cat="food" type="button">吃粉话题</button>
+      <button class="filter-btn" data-cat="market" type="button">行业动态</button>
+      <button class="filter-btn" data-cat="verify" type="button">线索核验</button>
+      <button class="filter-btn" data-cat="community" type="button">社区精选</button>
+    </div>
+
+    <div class="grid grid-3" id="cardGrid">
+
+      <article class="card" data-cat="food" data-title="吃粉探店爆料 排队时长 服务体验">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=700&q=70"
+               alt="吃粉门店高峰时段排队场景，爆料读者记录的就餐体验" width="700" height="394" loading="lazy">
+          <span class="badge">吃粉话题</span>
+        </div>
+        <div class="card-body">
+          <h3>吃粉门店高峰时段实测：排队时长与出品节奏的真实记录</h3>
+          <p>多位读者在同一时段提交了排队时长、取餐等待与口味评价的对照记录，51吃粉爆料编辑组据此整理出完整时段分布。</p>
+          <div class="card-meta">
+            <span class="tag">探店</span><span>12-03</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞">♥ <span class="like-count">128</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="market" data-title="行业动态 门店扩张 供应链 消费趋势">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=70"
+               alt="行业动态现场：门店数据看板与供应链走访记录" width="700" height="394" loading="lazy">
+          <span class="badge">行业动态</span>
+        </div>
+        <div class="card-body">
+          <h3>本季度门店扩张节奏观察：扩张、收缩与选址逻辑的变化</h3>
+          <p>从公开信息与读者提供的线索看，本季度新增点位的选址更偏向社区与写字楼周边，供应链配套成为决定节奏的关键变量。</p>
+          <div class="card-meta">
+            <span class="tag">趋势</span><span>12-03</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞">♥ <span class="like-count">96</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="verify" data-title="线索核验 溯源 事实核查 信息真伪">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70"
+               alt="编辑团队对爆料线索逐条溯源核验的工作场景" width="700" height="394" loading="lazy">
+          <span class="badge">线索核验</span>
+        </div>
+        <div class="card-body">
+          <h3>一条爆料要过几道关：我们如何做线索溯源与事实核查</h3>
+          <p>从原始提交、交叉比对到来源确认，51吃粉爆料把核验流程拆成可复述的步骤，让读者知道每条内容为什么被保留或撤回。</p>
+          <div class="card-meta">
+            <span class="tag">核验</span><span>12-02</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞">♥ <span class="like-count">144</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="community" data-title="社区精选 长评 读者投稿 话题讨论">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=70"
+               alt="社区读者围坐交流，分享对吃粉话题的长文看法" width="700" height="394" loading="lazy">
+          <span class="badge">社区精选</span>
+        </div>
+        <div class="card-body">
+          <h3>社区长评精选：读者如何理解一次“吃粉”话题的热与冷</h3>
+          <p>本期精选来自读者的三段长评，分别讨论话题热度曲线、口碑传播路径与消费预期变化，文字冷静，视角各异。</p>
+          <div class="card-meta">
+            <span class="tag">长评</span><span>12-02</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞">♥ <span class="like-count">77</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="food" data-title="吃粉口味 新品 评价 复购">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=70"
+               alt="吃粉新品试吃评价现场，碗装粉面与配菜摆放在桌面" width="700" height="394" loading="lazy">
+          <span class="badge">吃粉话题</span>
+        </div>
+        <div class="card-body">
+          <h3>新品试吃靠不靠谱：口味评分与复购意愿的对照数据</h3>
+          <p>我们汇总了读者提交的试吃记录，把“第一口印象”和“是否愿意再点”分开统计，避免单一评价带来误判。</p>
+          <div class="card-meta">
+            <span class="tag">新品</span><span>12-01</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞">♥ <span class="like-count">112</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="market" data-title="价格波动 成本 消费信心 行业观察">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=70"
+               alt="成本与价格数据整理，桌面上的账本与计算器" width="700" height="394" loading="lazy">
+          <span class="badge">行业动态</span>
+        </div>
+        <div class="card-body">
+          <h3>成本压力传导观察：价格调整背后的三重因素</h3>
+          <p>原料、人力与租金三项成本变动的信号叠加，让价格调整成为本季高频话题。我们从线索中梳理出几条可验证的传导路径。</p>
+          <div class="card-meta">
+            <span class="tag">价格</span><span>12-01</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞">♥ <span class="like-count">85</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="feature">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 class="section-title">51吃粉爆料的四条内容准则</h2>
+    <p class="section-sub">我们相信，爆料资讯的价值不在于“快”，而在于“稳”。以下准则贯穿每一条内容的生产与发布全过程。</p>
+    <div class="feature-list">
+      <div class="feature">
+        <div class="feature-ico" aria-hidden="true">◎</div>
+        <div>
+          <h3>来源可追</h3>
+          <p>每条爆料都标注原始提交渠道与时间节点，读者可以顺着线索看到内容是怎么被整理出来的，而不是只看到一句结论。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-ico" aria-hidden="true">⊕</div>
+        <div>
+          <h3>交叉核验</h3>
+          <p>同一话题至少比对两个独立来源，差异部分如实保留。对无法确认的细节，我们用“待核验”标注，而不是模糊表述。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-ico" aria-hidden="true">◈</div>
+        <div>
+          <h3>分层呈现</h3>
+          <p>热点、解析、时间线三层结构，让读者按需阅读：快速扫热点的看标题，想深入了解的看解析，追进展的看时间线。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-ico" aria-hidden="true">◍</div>
+        <div>
+          <h3>纠错开放</h3>
+          <p>内容下方保留反馈入口，任何一位读者都可以指出偏差。核验通过的更正会直接更新到正文，并保留修改说明。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section analysis" id="analysis">
+  <div class="wrap">
+    <span class="eyebrow">Deep Dive</span>
+    <h2 class="section-title">深度解析：吃粉热点是怎么形成的</h2>
+    <p class="section-sub">一个话题从零散线索成长为被广泛讨论的热点，通常要经过几道明显的关口。51吃粉爆料把这套规律总结为可观察的路径。</p>
+    <div class="analysis-grid">
+      <div>
+        <p>热度很少凭空出现。它往往始于少数人的真实体验：一次排队、一次口味落差、一次服务上的不顺，被记录、被转发、被补充，逐渐形成可被多人验证的共同描述。这一阶段的线索通常零散，但细节密度高，是后续判断的基础。</p>
+        <p>当相同描述在不同时间、不同地点重复出现，话题就进入扩散期。此时信息增长速度快于核验速度，最容易出现夸大与拼接。51吃粉爆料的应对方式是把速度让出一部分，用结构化字段记录每条线索的时间、地点与来源，使后续复核有据可依。</p>
+        <p>进入稳定期后，讨论的重点会从“发生了什么”转向“为什么发生”。这也是读者停留最久、讨论最理性的阶段。我们在这时安排深度解析与长评精选，用更长的篇幅换取更完整的理解。</p>
+        <div class="quote">“把热闹留给别人，把可核验的部分留给自己。”这是 51吃粉爆料编辑部内部流传的一句话，也是我们最常被读者认可的地方。</div>
+      </div>
+      <div>
+        <ul class="checklist">
+          <li>线索收集：多渠道并行，保留原始提交时间与描述。</li>
+          <li>初筛分类：按吃粉话题、行业动态、核验进展三类归档。</li>
+          <li>交叉比对：独立来源相互印证，差异部分单独标注。</li>
+          <li>结构呈现：热点标题 + 解析正文 + 动态时间线。</li>
+          <li>发布后追踪：关注后续进展，及时更新而非重复发布。</li>
+          <li>读者反馈：纠错、补充、质疑均可进入复核流程。</li>
+        </ul>
+        <p style="margin-top:1rem;">这套流程让 51吃粉爆料的内容节奏偏稳，但换来的是长期可信度。许多读者会把它当作筛选信息的第一站，再从站内链接跳转到自己关心的具体话题，形成稳定的阅读回路。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="timeline">
+  <div class="wrap">
+    <span class="eyebrow">Timeline</span>
+    <h2 class="section-title">近期爆料动态时间线</h2>
+    <p class="section-sub">按时间顺序整理的近期进展，帮助读者理解话题如何一步步走到今天。</p>
+    <div class="grid grid-2">
+      <div>
+        <ol class="timeline">
+          <li><strong>11月28日 · 线索集中出现</strong><span>社区连续收到多条描述相近的体验记录，编辑组启动初筛与分类。</span></li>
+          <li><strong>11月30日 · 交叉比对完成</strong><span>两个独立来源的描述基本一致，细节差异记录在案并保留原文。</span></li>
+          <li><strong>12月1日 · 专题上线</strong><span>51吃粉爆料推出专题汇总，配套时间线与背景解析，便于快速了解。</span></li>
+          <li><strong>12月2日 · 长评精选发布</strong><span>读者长评经过筛选后发布，讨论焦点从事件转向成因与应对。</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="card" style="height:100%;">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70"
+                 alt="编辑团队按时间线梳理近期爆料进展的会议记录场景" width="700" height="394" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>时间线背后的整理方法</h3>
+            <p>每条节点都对应至少一份原始材料：提交截图、时间戳或公开信息记录。整理时我们更关注“变化”而非“数量”，因此时间线只保留改变判断的节点，重复信息归档而不重复展示。</p>
+            <p>读者可以沿着这条时间线回溯每一个阶段，也能清楚看到哪些部分已被确认，哪些仍处于待核验状态。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="section-title">关于 51吃粉爆料的常见问答</h2>
+    <p class="section-sub">以下是读者最常提出的问题，点击即可展开查看解答。</p>
+
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q" type="button" aria-expanded="true">51吃粉爆料的内容来源是什么？ <span class="chev">▾</span></button>
+        <div class="faq-a"><p>内容主要来自读者主动提交的线索、编辑团队的公开信息整理，以及社区成员的补充说明。所有来源在发布时都会尽量标注，便于读者判断可信度。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么有的爆料会标注“待核验”？ <span class="chev">▾</span></button>
+        <div class="faq-a"><p>有些线索细节清晰但暂时无法找到第二个独立来源，我们不会把它直接当作结论发布，而是明确标注待核验，并说明还缺什么材料，方便读者与投稿人手补充。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何提交一条爆料线索？ <span class="chev">▾</span></button>
+        <div class="faq-a"><p>可以使用页面的线索投稿入口，填写简要描述与联系方式即可。越具体的时间、地点与过程描述，越容易被快速初筛并进入核验流程。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">发现内容有偏差怎么办？ <span class="chev">▾</span></button>
+        <div class="faq-a"><p>欢迎通过页面底部的反馈渠道说明具体问题。编辑组会在复核后更新正文，并在修改说明中记录更正内容与时间，确保信息链条完整可查。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">51吃粉爆料适合哪些读者？ <span class="chev">▾</span></button>
+        <div class="faq-a"><p>适合希望快速了解吃粉相关话题进展、关注行业动态、并愿意花一点时间看核验过程的读者。如果你更看重速度而非准确性，可能需要配合其他信息渠道一起参考。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="submit">
+  <div class="submit-band">
+    <div>
+      <h2>你手里的线索，可能正是别人在找的答案</h2>
+      <p>无论是一段体验记录、一张现场照片，还是对某个话题的长期观察，都可以通过 51吃粉爆料的投稿入口提交。我们会对每一条线索做初筛与回访，确认后才会进入核验流程。</p>
+      <p>投稿不需要长篇大论，把时间、地点、发生了什么说清楚，就已经很有价值。</p>
+    </div>
+    <form class="submit-form" id="submitForm">
+      <input type="text" placeholder="称呼（可选）" aria-label="称呼">
+      <input type="text" placeholder="线索一句话概括" aria-label="线索概括" required>
+      <textarea rows="4" placeholder="补充细节：时间、地点、经过、可验证的信息…" aria-label="线索详情" required></textarea>
+      <button class="btn btn-primary" type="submit" style="justify-self:start;">提交线索</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>51吃粉爆料</h4>
+        <p style="margin:0;font-size:.88rem;max-width:22rem;">51吃粉爆料是实时爆料资讯聚合与吃粉热点追踪平台，以可追溯、可核验为原则，为读者提供冷静、完整的资讯参考。</p>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#hot">今日热点</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+          <li><a href="#timeline">动态时间线</a></li>
+          <li><a href="#feature">内容准则</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#submit">线索投稿</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#hot">话题筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>反馈邮箱：feedback@51chifenbaoliao.example</li>
+          <li>更新时间：2026-12-03</li>
+          <li><a href="#top" id="copyLink">复制当前页面链接</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 51吃粉爆料 · 爆料资讯聚合平台</span>
+      <span>理性阅读，来源可追，欢迎纠错</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var filters = document.getElementById('filters');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.dataset.cat === currentCat;
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var kwOk = !keyword || text.indexOf(keyword) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    var empty = document.getElementById('emptyState');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.id = 'emptyState';
+        empty.textContent = '没有找到匹配的内容，试试换个关键词或切换标签。';
+        document.getElementById('cardGrid').appendChild(empty);
+      }
+    }else if(empty){
+      empty.remove();
+    }
+  }
+
+  filters.addEventListener('click', function(e){
+    var btn = e.target.closest('.filter-btn');
+    if(!btn) return;
+    filters.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    applyFilter();
+  });
+
+  /* 搜索 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    var kw = searchInput.value.trim();
+    showToast(kw ? '已按“' + kw + '”筛选爆料内容' : '已显示全部爆料内容');
+    document.getElementById('hot').scrollIntoView({behavior:'smooth'});
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 + 收藏 */
+  document.getElementById('cardGrid').addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var span = likeBtn.querySelector('.like-count');
+      var n = parseInt(span.textContent, 10);
+      var liked = likeBtn.classList.toggle('liked');
+      span.textContent = liked ? n + 1 : n - 1;
+      showToast(liked ? '已点赞这条爆料' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏到你的关注列表' : '已取消收藏');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 投稿 */
+  document.getElementById('submitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    showToast('线索已提交，编辑组会尽快回访感谢配合');
+    this.reset();
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(e){
+    e.preventDefault();
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
